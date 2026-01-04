@@ -1,0 +1,105 @@
+/*html, body {
+    height: 100%;
+}*/
+.column {
+    width: 300px;
+}
+
+.selectable-image:hover {
+    cursor: pointer;
+}
+.selected-image {
+    font-weight: bold;
+}
+
+.open {
+    background-color: #f66151;
+}
+
+.exists {
+    background-color: greenyellow;
+}
+.rough {
+    background-color: orange;
+}
+
+/*.main-image, .main-image-container {
+    width: 100% /*0px;*
+}*/
+.horizontal-container {
+    display: flex
+}
+
+.extractor {
+    border: 3px solid green;
+    display: inline;
+    position: absolute;
+}
+
+/*.column, .main-image {
+    overflow: auto;
+    height: 100%;
+    float: left;
+}*/
+.mini-image {
+    width: 100%;
+    margin: 4px;
+}
+
+.image-list {
+    overflow-y: scroll;
+    display: block;
+    height: 40em;
+}
+
+table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    /*counter-reset: rowNumber;*/
+}
+
+
+#classes thead th {
+    position: sticky;
+    top: 0px;
+    background: white;
+    border-bottom: solid 1px black;
+}
+
+#classes tbody {
+  counter-reset: rowNumber;
+}
+#classes tbody tr::before {
+  display: table-cell;
+  counter-increment: rowNumber;
+  content: counter(rowNumber) ".";
+  padding: 5px;
+  text-align: right;  
+}
+
+th, td {
+    border-right: solid 1px black; 
+    border-left: solid 1px black;
+    min-width: 2em;
+}
+td {
+    border-bottom: solid 1px black;
+}
+
+td:nth-child(even), th:nth-child(even) {
+  background-color: #D6EEEE;
+}
+
+.selected-class {
+    background-color: black !important;
+}
+
+input[type=number] {
+    width: 4em;
+}
+
+#options {
+    border: 1px solid black;
+    margin: 4px;
+    padding: 4px;
+}

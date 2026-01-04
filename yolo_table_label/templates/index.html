@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Yolo Table Label</title>
+                
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <style>
+            .main-image-container:hover {
+                cursor: url("{{ url_for('static', filename='/cursor.png') }}") 29 29, crosshair;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Yolo Table Label</h1>
+
+        <div class="horizontal-container">
+            <div class="column">
+                <table class="image-list">
+                    <thead><tr><th>Files (Path: {{ folder }})</th></tr></thead>
+                    <tbody class="selectable-images">
+                        {% for image in images_state %}
+                        <tr>
+                            <td id="{{ image[0] }}" class="{{ image[1] }} selectable-image">{{ image[0] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div id="options">
+                    Save labels: <input type="button" value="Commit labels" onclick="commit_labels()">
+                    <br><br>
+                    Fast paste:<br>
+                    <input id="default-width" type="number" value="0.025"><label for="default-width">(%) Default width</label><br>
+                    <input id="default-height" type="number" value="0.045"><label for="default-height">(%) Default height</label><br>
+                    Use x to spawn a container of default size at the current mouse position.<br>
+                    Click and drag on extractors to move around.<br>
+                    Click and drag on the image to create an extractor.<br>
+                    Select a class of each extractor in the table below.
+                </div>
+                <img src="{{ url_for('load_image') }}" class="mini-image">
+            </div>
+            
+            <div class="main-image-container column">
+                <img src="{{ url_for('load_image') }}" class="main-image">
+            </div>
+        </div>
+
+        <div class="column-sub">
+            <table id="classes">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Image</th>
+                    {% for class in classes %}
+                        <th id="class-{{ class }}">{{ class }}</th>
+                    {% endfor %}
+                        <th>Delete entry</th>
+                    </tr>
+                </thead>
+                <tbody class="label-storage">
+
+                </tbody>
+            </table>
+        </div>
+
+        <script>
+            let image_path = "{{ images_state[0][0] }}";
+        </script>
+
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    </body>
+</html>

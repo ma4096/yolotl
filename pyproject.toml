@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yoloTableLabel"
+version = "0.1"
+description = "An ergonomic tool to label images for training YOLO models."
+dependencies = [
+    "flask"
+]
+
+[project.scripts]
+yolotl = "yolo_table_label.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."] # important: dont use the package dir, would cause namespace collisions if other packages have equally named files
+include = ["*"]
+namespaces = true
